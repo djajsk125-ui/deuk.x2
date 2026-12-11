@@ -6,6 +6,8 @@ playwright/.auth/
 *.log
 logs/*
 !logs/.gitkeep
+data/history.json
+data/daily-run.lock
 drafts/inbox/*
 !drafts/inbox/.gitkeep
 drafts/saved/*
@@ -13,8 +15,4 @@ drafts/saved/*
 node_modules/
 playwright-report/
 test-results/
-
-data/history.json
-logs/*
-!logs/.gitkeep
 
