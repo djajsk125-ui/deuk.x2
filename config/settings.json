@@ -1,0 +1,25 @@
+{
+  "projectName": "득득2",
+  "timezone": "Asia/Seoul",
+  "platform": "tistory",
+  "dailyTarget": 10,
+  "finalAction": "temporary_draft",
+  "affiliate": {
+    "coupangEnabled": false
+  },
+  "publication": {
+    "public": false,
+    "private": false,
+    "scheduled": false
+  },
+  "browser": {
+    "profileDirectory": "browser-profile",
+    "headless": false,
+    "chromiumSandbox": true
+  },
+  "limits": {
+    "maxRetries": 1,
+    "retryDelaySeconds": 15
+  }
+}
+
