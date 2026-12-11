@@ -10,12 +10,13 @@ Use this skill for researching, drafting, reviewing, and saving 득득2 blog pos
 ## Workflow
 
 1. Read `config/settings.json` and `data/history.json`; honor the configured platform, referral setting, publication setting, and prior topics.
-2. Research timely topics. Prefer official event pages, terms, and notices. Record the official URL and the date checked. Verify eligibility, event period, payout conditions, withdrawal/conversion paths, and expiration; reject expired or unsupported claims.
-3. Rank topics per the writing rules. Do not pad the target count with weak, expired, or duplicate events. Save only researched, quality-checked drafts.
-4. Write each draft as UTF-8 JSON under `drafts/inbox` with title, HTML body, tags, official sources, checked date, topic key, and platform. Keep its wording and structure aligned with both references.
-5. Run `node scripts/save-drafts.mjs --check` to validate files and duplicates. Run `node scripts/save-drafts.mjs --save` only when logged in and the user has authorized the current draft-saving task. The adapter must never click publish, private publish, or schedule.
-6. Confirm each saved title appears in Tistory's draft list after reload before marking it saved in history. On login expiry or uncertainty, stop and record a needs-login/error status; do not loop.
-7. Preserve local drafts before any remote operation. Update history and the run log with outcomes, and leave failed drafts available for retry.
+2. Research timely topics. First inspect the user's reference Naver blog at `https://blog.naver.com/jiy1595178` and its public RSS at `https://rss.blog.naver.com/jiy1595178.xml`. Compare accessible recent titles, summaries, tags, and older public archive pages when needed. If access is partial, record the limit and hold topics whose uniqueness cannot be established. Use the blog only for deduplication; verify facts from official event pages, terms, and notices. Record official URLs and check dates; verify eligibility, period, payout, conversion/withdrawal, and expiry.
+3. Search broadly across the ranked topic categories until 10 valid, nonduplicate articles are found. Never use expired events or unverified claims to meet the target. If an exhaustive search still yields fewer than 10 qualifying topics, save only the verified topics and record why the target could not be met.
+4. Rank topics per the writing rules. Save only researched, quality-checked drafts.
+5. Write each draft as UTF-8 JSON under `drafts/inbox` with title, HTML body, tags, official sources, checked date, topic key, and platform. Keep its wording and structure aligned with both references.
+6. Run `node scripts/save-drafts.mjs --check` to validate files and duplicates. Run `npm run tistory:save` only when logged in. The adapter must never click publish, private publish, or schedule.
+7. Confirm each saved title appears in Tistory's draft list after reload before marking it saved in history. On login expiry or uncertainty, stop and record a needs-login/error status; do not loop.
+8. Preserve local drafts before any remote operation. Update history and the run log with outcomes, and leave failed drafts available for retry.
 
 The deterministic save adapter is in `scripts/tistory-save.mjs`; it reuses a dedicated Playwright profile and requires a human's first login. It does not implement content research or invent event facts.
 
