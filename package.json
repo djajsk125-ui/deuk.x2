@@ -1,0 +1,16 @@
+{
+  "name": "deuddeuk2-blog-workflow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "drafts:check": "node scripts/save-drafts.mjs --check",
+    "tistory:save": "node scripts/tistory-save.mjs --save",
+    "tistory:login": "node scripts/tistory-save.mjs --login",
+    "tistory:inspect": "node scripts/tistory-save.mjs --inspect",
+    "tistory:list": "node scripts/tistory-save.mjs --draft-list"
+  },
+  "dependencies": {
+    "playwright": "^1.56.0"
+  }
+}
+
