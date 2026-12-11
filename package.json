@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "drafts:check": "node scripts/save-drafts.mjs --check",
+    "context:summary": "node scripts/context-summary.mjs",
+    "drafts:refresh-template": "node scripts/refresh-drafts-template.mjs",
     "tistory:save": "node scripts/tistory-save.mjs --save",
     "tistory:login": "node scripts/tistory-save.mjs --login",
     "tistory:inspect": "node scripts/tistory-save.mjs --inspect",
@@ -13,4 +15,3 @@
     "playwright": "^1.56.0"
   }
 }
-
