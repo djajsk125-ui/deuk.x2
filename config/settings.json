@@ -1,9 +1,9 @@
 {
   "projectName": "득득2",
   "timezone": "Asia/Seoul",
-  "platform": "tistory",
+  "platform": "chat",
   "dailyTarget": 10,
-  "finalAction": "temporary_draft",
+  "finalAction": "chat_draft",
   "affiliate": {
     "coupangEnabled": false
   },
