@@ -1,21 +1,14 @@
 ---
 name: deuddeuk2-content
-description: Research and prepare 득득2 benefit and event articles for Tistory drafts using the saved writing rules and verified official sources.
+description: 득득2의 친구초대 혜택과 시의성 있는 생활·행사 정보를 조사해 채팅방에 복사 가능한 블로그 글 10편을 제공한다.
 ---
 
-# 득득2 콘텐츠 제작
+# 득득2 채팅 초안
 
-Use this skill for researching, drafting, reviewing, and saving 득득2 blog posts. Read `references/quick-checklist.md` before routine writing; consult `references/writing-rules.md` or `references/tistory-rules.md` only for edge cases or unclear requirements. Match the user's supplied Naver Blog sample's flow and formatting rules while writing original Tistory copy. The original v1.3 is preserved in `references/내규칙.md`; dated addenda record later rules.
+1. `AGENTS.md`, `config/settings.json`, `references/topic-priorities.md`, `references/chat-rules.md`를 읽고 `npm run context:summary`로 중복과 상태를 요약한다.
+2. 1순위 친구초대 행사를 먼저 찾고, 부족한 소재는 2순위의 시의성 있는 정보까지 넓혀 찾는다. 네이버 블로그와 로컬 이력으로 중복을 확인한다. 공식 자료에서 혜택 또는 일정·장소·요금·절차를 검증한다.
+3. `references/topic-priorities.md`의 소재 순위와 기존 글쓰기 규칙의 말투, 분량, 인용구 부제목, 이모티콘, 이미지 기준을 적용한다. 행사에는 실제 종료일을, 상시 정보에는 확인 날짜를 쓴다.
+4. 글 10편을 로컬에 먼저 저장하고 품질을 검수한다. 주제가 부족하면 검증된 글만 제공하고 이유를 기록한다.
+5. 휴대폰에서 사용할 수 있도록 각 글의 제목·본문·태그·출처·확인 날짜를 하나의 복사 가능한 텍스트 블록으로 채팅방에 제공한다. 주제에 맞는 공식 대표 이미지 원본 링크 1개와 표형 요약 PNG 1개를 본문과 분리해 제공한다. 블로그 앱으로 복사할 때 글자 크기와 굵기가 유지된다고 약속하지 않는다. 권장 서식은 본문 15pt, 인용구 부제목 18pt·굵게다.
+6. 티스토리 자동 입력·임시저장·발행은 실행하지 않는다.
 
-## Workflow
-
-1. Run `npm run context:summary` to read and compact settings, `data/history.json`, and the latest logs locally. Honor the output's platform, referral/publication settings, and active topic keys. Read the full history or a full log only to resolve a specific conflict or status discrepancy.
-2. Research timely topics. First inspect the user's reference Naver blog at `https://blog.naver.com/jiy1595178` and its public RSS at `https://rss.blog.naver.com/jiy1595178.xml`. Compare accessible recent titles, summaries, tags, and older public archive pages when needed. If access is partial, record the limit and hold topics whose uniqueness cannot be established. Use the blog only for deduplication; verify facts from official event pages, terms, and notices. Record official URLs and check dates; verify eligibility, period, payout, conversion/withdrawal, and expiry.
-3. Search only the two allowed ranks: (1) two-sided referrals with at least ₩1,000 for each party and verified cash withdrawal plus Naver Pay conversion; (2) finance/securities/famous-app signup rewards or high-interest special events. Do not use other general topics to fill the target. Never use expired events or unverified claims; if fewer than 10 qualify, save only verified topics and record why.
-4. Rank topics per the writing rules. Save only researched, quality-checked drafts.
-5. Write each draft as UTF-8 JSON under `drafts/inbox` with title, HTML body, tags, official sources, checked date, topic key, and platform. Apply `references/quick-checklist.md`; consult detailed rules only when needed. Put the official event image first in the body, add the sourced benefit summary image, include deadline and final tags, and leave `[내 초대코드 입력]` / `[내 초대 링크 입력]` fields for user codes when needed. Never invent or bypass access restrictions for images, codes, or links.
-6. Run `node scripts/save-drafts.mjs --check` to validate files and duplicates. The current deterministic save adapter targets Tistory only. For Naver, use only a permitted, verified workflow; save drafts without publishing and check the saved-draft list. Check Naver's current rules before repeated automated saves.
-7. Confirm each saved title appears in Tistory's draft list after reload before marking it saved in history. On login expiry or uncertainty, stop and record a needs-login/error status; do not loop.
-8. Preserve local drafts before any remote operation. Update history and the run log with outcomes, and leave failed drafts available for retry.
-
-The deterministic save adapter is in `scripts/tistory-save.mjs`; it reuses a dedicated Playwright profile and requires a human's first login. It does not implement content research or invent event facts.
