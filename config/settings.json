@@ -1,5 +1,7 @@
 {
-  "projectName": "득득2",
+  "projectName": "블로그 자동화",
+  "blogName": "득득2",
+  "rulesRepository": "djajsk125-ui/deuk.x2",
   "timezone": "Asia/Seoul",
   "platform": "chat",
   "dailyTarget": 10,
